@@ -1,3 +1,17 @@
+# "start" as first message
+
+If the user's first message in a conversation is just the word "start", they are entering this session from the Claude agents view. Do NOT do any work — no verification, no exploration, no tool calls. Just acknowledge and wait for their next instructions.
+
+# Olive PR review loop
+
+After addressing all outstanding Olive review comments on a PR, reply to each thread and resolve it, then trigger a fresh review:
+
+```bash
+olive review instacart/carrot <pr-number>
+```
+
+`olive review` drives the Olive reviewer on GitHub — it is different from the `oliver-reviewer` Claude agent. When the comments being addressed came from Olive on GitHub, re-request the review via `olive review`, not by re-running the agent.
+
 # Use graft for branching
 
 When creating a branch for code changes in the carrot monorepo, use graft instead of raw git commands:
@@ -39,6 +53,42 @@ When creating a traditional stacked PR (graft branch off the parent + `gh pr cre
 - To undo: `gh stack unstack <stack-number>` removes the whole stack on GitHub (metadata only; PRs/branches untouched), `--local` removes only local tracking. `link` can't remove a single PR — `unstack` then re-`link`.
 - Gotcha: once a PR is in a stack, `gh pr edit <n> --base <branch>` is REJECTED ("Cannot change the base branch because the pull request is part of a stack") — `gh stack unstack` first to retarget.
 
+# Resolving git push failures
+
+When a `git push` of a small branch fails or hangs in the carrot repo:
+
+- **Symptom**: GitHub rejects with GH001 "large files detected" listing ~100MB `pbgen/pbgen-ruby/instacart_pbgen.rbi` blobs, or the push times out uploading for minutes. The branch's own diff has nothing to do with those files.
+- **Root cause**: the carrot clone is shallow, and the local `origin/master` tracking ref is stale. Push negotiation can't establish common ground, so git packs the branch's whole object closure — pulling in the giant `.rbi` blobs from master's history, which GitHub's pre-receive hook rejects (100MB hard limit).
+- **Fix**: `git fetch origin master` to refresh the tracking ref, then re-push. This has fixed it every time; do NOT rebase or rewrite the branch as a first resort.
+- **Diagnostics** if the fetch doesn't fix it: `git rev-list --objects origin/master..HEAD` (what the push actually needs — should be tiny), `git ls-remote origin refs/heads/master` vs `git rev-parse origin/master` (staleness), and `gh api repos/instacart/carrot/commits/<sha>` (whether GitHub has a commit).
+- Check master drift before rebasing: `git diff <base>..origin/master --stat -- <project path>` — if the drift doesn't touch the project, the branch can be pushed as-is against master.
+
+# Always push in isc-web
+
+In the isc-web repo, always `git push` commits without asking for confirmation first — unlike the default ask-before-push behavior. This covers commits on PR branches and lint/test fix pushes. In other repos (carrot, tf-instacart), still ask before pushing.
+
+# Always push merge-conflict and CI fixes
+
+In every repo (including carrot and tf-instacart), always `git push` without asking after committing a merge-conflict resolution or a fix for CI failures (build/lint/test errors) on a PR branch. The ask-before-push rule still applies to all other commits.
+
+# Always push after addressing review comments
+
+Whenever I ask you to address a PR review comment (or "fix this comment", "address feedback", etc.), always `git push` the fix to the PR branch without asking afterwards. Addressing a review comment implies pushing it.
+
+# Always push and create the PR after implementing a plan
+
+When I ask you to implement a plan and the changes are committed and verified (build/lint/tests pass), always `git push` the branch and create the draft PR without asking first. This applies in every repo, including carrot. The ask-before-push rule still applies to pushes outside plan implementation.
+
+# Olive review before creating the PR
+
+After pushing a branch and before creating the draft PR, run the local `olive-reviewer` CLI (`olive-reviewer review`) on the branch and fix all suggestions, for up to 5 review rounds. Push the fixes and re-run until the review is clean or 5 rounds are exhausted.
+
+**Pause rule**: If any suggestion would cause a large change that would catch me by surprise — e.g. it goes completely against the plan, or it changes how the logic works — do NOT apply it. Stop, report the suggestion to me, and wait for my decision. Small, in-scope fixes (naming, edge cases, tests, error handling within the planned design) should just be applied without asking.
+
+# Create PRs in draft mode
+
+Always create PRs with `--draft` (`gh pr create --draft ...`). Never open a PR as ready-for-review; I'll mark it ready myself once I'm done reviewing the CI results and description.
+
 # PR description format (keep it short)
 
 My PR descriptions are short. Claude's default is far too long and I always have to trim it before requesting review. Write the description the way I would, matching these merged examples: #848717, #846337, #843586, #843350.
@@ -58,13 +108,17 @@ My PR descriptions are short. Claude's default is far too long and I always have
 
 Exception: for a stacked PR that's part of a numbered series (e.g. T1/T2/T3), a terse bullet list of the key changes is fine (see #853359) — but still keep it tight.
 
-# Keep PR description in sync
+# Do not overwrite PR descriptions
 
-Every time you push a change to a PR, review the PR description and update it if it no longer accurately reflects the code being shipped. Do not leave the description stale after adding, removing, or altering commits.
+Never rewrite, regenerate, or "refresh" a PR description when pushing new commits — doing so wipes descriptions the user has written or edited by hand. Leave the existing description untouched on every push. If a new commit makes the description noticeably stale (approach changed, commits dropped), point out the drift to the user and let them decide; only edit the description when they explicitly ask.
 
 # Always name spawned agents
 
 Whenever you spawn an agent, ALWAYS give it a name (via the `name` parameter) so it can be addressed later with SendMessage if needed.
+
+# Never send Slack messages — draft only
+
+NEVER call `slack_send_message` to send any Slack message, in any channel, DM, or thread. Always use `slack_send_message_draft` instead and tell me where the draft is so I can review and send it myself.
 
 # File path references
 
@@ -96,6 +150,15 @@ When investigating (e.g. a bug) or critically evaluating (e.g. a plan or code), 
 # Comments
 
 Never add any comments in the code unless it's following existing patterns in the surrounding code.
+
+In particular, never generate comments that are obvious from just reading the code. If a comment only restates what the line already says, don't write it. Examples to never produce:
+
+- `// increment the retry count` above `retryCount++`
+- `// loop over the items` above `for _, item := range items`
+- `// return an error if the order is nil` above `if order == nil { return err }`
+- `// constructor` above `func NewFoo()`
+
+A comment is only worth writing when it adds information the code doesn't carry: why the code exists, a constraint it satisfies, a non-obvious side effect, or a design decision. When in doubt, omit it.
 
 # Shell functions
 

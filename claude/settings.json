@@ -6,23 +6,27 @@
     "DISABLE_AUTOUPDATER": "1",
     "OTEL_LOG_TOOL_DETAILS": "1",
     "OTEL_METRICS_EXPORTER": "otlp",
+    "CLAUDE_CODE_AUTO_MODE_MODEL": "claude-haiku-5-5",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otlp.proxy.datadog.internal.pika.ac:4317",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "1",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
     "OTEL_METRICS_INCLUDE_VERSION": "true",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-tally-glm-5.3",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "GLM 5.3",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL_DESCRIPTION": "Tally-routed Opus alias",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-tally-glm-5.3-flash[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "GLM 5.3 Flash (1M context)",
+    "CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING": "1",
+    "ANTHROPIC_DEFAULT_MODEL": "glm-5.3-priority[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "Claude Opus 5.5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL_DESCRIPTION": "Complex debugging, architecture, and large code changes",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "Claude Sonnet 5.5",
     "ANTHROPIC_DEFAULT_SONNET_MODEL_DESCRIPTION": "Tally-routed Sonnet alias",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-tally-glm-5.3-flash",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "GLM 5.3 Flash",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL_DESCRIPTION": "Tally-routed Haiku alias",
-    "ANTHROPIC_BASE_URL": "https://api-tally-infra.icprivate.com/api/proxy/claude-code/claude-settings/010b0b4a-4826-461d-8b53-567c36995de3",
-    "ANTHROPIC_CUSTOM_HEADERS": "X-Tally-User: shaun.wang@instacart.com",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "Claude Haiku 5.5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL_DESCRIPTION": "Fast, focused tasks where speed matters",
+    "ANTHROPIC_BASE_URL": "https://api-tally-infra.icprivate.com/api/proxy/claude-code",
+    "ANTHROPIC_CUSTOM_HEADERS": "X-Tally-User: shaun.wang@instacart.com\nX-Tally-Hostname: ip-10-210-98-106\nX-Tally-Cli-Version: 0.3.98",
     "ANTHROPIC_AUTH_TOKEN": "tally-managed",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
     "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code-cli,user.email=shaun.wang@instacart.com,provider=multi_provider"
@@ -97,9 +101,7 @@
       "Read(~/.npm/**)",
       "Read(~/.pypirc)",
       "Read(~/.gem/credentials)",
-      "Read(~/Library/Keychains/**)",
-      "WebFetch",
-      "WebSearch"
+      "Read(~/Library/Keychains/**)"
     ],
     "ask": [
       "Bash(rm:*)",
@@ -113,7 +115,172 @@
       "/home/bento/grafts"
     ]
   },
-  "model": "claude-tally-glm-5.3[1m]",
+  "model": "glm-5.3-priority",
+  "modelPicker": {
+    "replaceBuiltInOptions": true,
+    "options": [
+      {
+        "model": "claude-haiku-4-5",
+        "label": "Claude Haiku 4.5",
+        "description": "$$"
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "label": "Claude Haiku 5.5",
+        "description": "Fast, focused tasks where speed matters · $"
+      },
+      {
+        "model": "claude-haiku-5-5[1m]",
+        "label": "Claude Haiku 5.5 (1M context)",
+        "description": "Fast, focused tasks where speed matters · $"
+      },
+      {
+        "model": "claude-opus-4-6",
+        "label": "Claude Opus 4.6",
+        "description": "$$$"
+      },
+      {
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+        "label": "DeepSeek V4.1 Flash 1017",
+        "description": "$"
+      },
+      {
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017[1m]",
+        "label": "DeepSeek V4.1 Flash 1017 (1M context)",
+        "description": "$"
+      },
+      {
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+        "label": "DeepSeek V4.1 Flash 1214",
+        "description": "$"
+      },
+      {
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash-1214[1m]",
+        "label": "DeepSeek V4.1 Flash 1214 (1M context)",
+        "description": "$"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "label": "Claude Opus 5.5",
+        "description": "Complex debugging, architecture, and large code changes · $$$"
+      },
+      {
+        "model": "claude-opus-5-6",
+        "label": "Claude Opus 5.6",
+        "description": "$$$"
+      },
+      {
+        "model": "claude-opus-5-6[1m]",
+        "label": "Claude Opus 5.6 (1M context)",
+        "description": "$$$"
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "label": "Claude Sonnet 5.5",
+        "description": "$$"
+      },
+      {
+        "model": "claude-sonnet-5-5[1m]",
+        "label": "Claude Sonnet 5.5 (1M context)",
+        "description": "$$"
+      },
+      {
+        "model": "claude-sonnet-5.6",
+        "label": "Claude Sonnet 5.6",
+        "description": "$$"
+      },
+      {
+        "model": "claude-sonnet-5.6[1m]",
+        "label": "Claude Sonnet 5.6 (1M context)",
+        "description": "$$"
+      },
+      {
+        "model": "deepseek-v4p1-flash-priority",
+        "label": "DeepSeek V4.1 Flash",
+        "description": "$"
+      },
+      {
+        "model": "deepseek-v4p1-flash-priority[1m]",
+        "label": "DeepSeek V4.1 Flash (1M context)",
+        "description": "$"
+      },
+      {
+        "model": "glm-5.3-flash-priority",
+        "label": "GLM 5.3 Flash",
+        "description": "$"
+      },
+      {
+        "model": "glm-5.3-flash-priority[1m]",
+        "label": "GLM 5.3 Flash (1M context)",
+        "description": "$"
+      },
+      {
+        "model": "glm-5.3-priority",
+        "label": "GLM 5.3",
+        "description": "$$"
+      },
+      {
+        "model": "glm-5.3-priority[1m]",
+        "label": "GLM 5.3 (1M context)",
+        "description": "$$"
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "label": "GPT-6.1 Sol",
+        "description": "$$"
+      },
+      {
+        "model": "gpt-6.1-sol[1m]",
+        "label": "GPT-6.1 Sol (1M context)",
+        "description": "$$"
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "label": "GPT-6.2 Astra",
+        "description": "$$$$"
+      },
+      {
+        "model": "gpt-6.2-astra[1m]",
+        "label": "GPT-6.2 Astra (1M context)",
+        "description": "$$$$"
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "label": "GPT-6.2 Sol",
+        "description": "$$"
+      },
+      {
+        "model": "gpt-6.2-sol[1m]",
+        "label": "GPT-6.2 Sol (1M context)",
+        "description": "$$"
+      },
+      {
+        "model": "gpt-6.3-astra",
+        "label": "GPT-6.3 Astra",
+        "description": "$$$$"
+      },
+      {
+        "model": "gpt-6.3-astra[1m]",
+        "label": "GPT-6.3 Astra (1M context)",
+        "description": "$$$$"
+      },
+      {
+        "model": "minimax-m2.7",
+        "label": "MiniMax M2.7",
+        "description": "$"
+      },
+      {
+        "model": "muse-spark-open",
+        "label": "Muse Spark Open",
+        "description": "$$"
+      },
+      {
+        "model": "muse-spark-open[1m]",
+        "label": "Muse Spark Open (1M context)",
+        "description": "$$"
+      }
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -136,52 +303,21 @@
         ]
       },
       {
+        "matcher": "ToolSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/bento/.claude/hooks/toolsearch-dedup.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
             "command": "jq -r '.tool_input.file_path // empty' | { read -r FILE; if [[ \"$FILE\" == /home/bento/carrot/* ]] && cd /home/bento/carrot && [ \"$(git branch --show-current)\" = \"master\" ]; then echo '{\"decision\":\"block\",\"reason\":\"You are on master in carrot. Run graft to create a worktree first.\"}'; fi; }"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/bento/.claude/plugins/cache/instacart/code-chef/ab34497eca34/hooks/scripts/pre-bash-guard.sh",
-            "timeout": 10,
-            "statusMessage": "Checking guardrails..."
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/bento/.claude/plugins/cache/instacart/code-chef/ab34497eca34/hooks/scripts/code-chef-enforcer.sh",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/bento/.claude/plugins/cache/instacart/code-chef/ab34497eca34/hooks/scripts/session-autosave.sh",
-            "timeout": 10,
-            "async": true
-          },
-          {
-            "type": "command",
-            "command": "/home/bento/.claude/plugins/cache/instacart/code-chef/ab34497eca34/hooks/scripts/layer-notify.sh",
-            "timeout": 10,
-            "async": true
           }
         ]
       }
@@ -209,7 +345,9 @@
     "thyme@instacart": true,
     "gws@instacart": true,
     "pastry@instacart": true,
-    "enterprise-platform-monitor-review@instacart": true
+    "enterprise-platform-monitor-review@instacart": true,
+    "storage-help@instacart": true,
+    "bento-cleanup@instacart": true
   },
   "extraKnownMarketplaces": {
     "instacart": {
@@ -224,6 +362,15 @@
   "modelSettings": {
     "claude-tally-gpt-5.6-luna": {
       "effortLevel": "xhigh"
+    },
+    "claude-tally-gpt-6-sol": {
+      "effortLevel": "medium"
+    },
+    "glm-5.3-priority": {
+      "autoCompactWindow": 200000
+    },
+    "gpt-6.2-sol": {
+      "autoCompactWindow": 200000
     }
   },
   "autoCompactWindow": 1000000,
@@ -233,110 +380,5 @@
   "editorMode": "normal",
   "preferredNotifChannel": "ghostty",
   "autoCompactEnabled": true,
-  "teammateMode": "tmux",
-  "modelPicker": {
-    "replaceBuiltInOptions": true,
-    "options": [
-      {
-        "model": "claude-tally-opus-4-7",
-        "label": "Claude Opus 4.7",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-sonnet-4-6",
-        "label": "Claude Sonnet 4.6",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.3-flash",
-        "label": "GLM 5.3 Flash",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.3-flash[1m]",
-        "label": "GLM 5.3 Flash (1M context)",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-gpt-5.6-sol",
-        "label": "GPT-5.6 Sol",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.3",
-        "label": "GLM 5.3",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.3[1m]",
-        "label": "GLM 5.3 (1M context)",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-kimi-k3-priority",
-        "label": "Kimi K3 Priority",
-        "description": "For reliability"
-      },
-      {
-        "model": "claude-tally-kimi-k3-priority[1m]",
-        "label": "Kimi K3 Priority (1M context)",
-        "description": "For reliability"
-      },
-      {
-        "model": "claude-tally-deepseek-v4p1-flash",
-        "label": "DeepSeek V4.1 Flash",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-deepseek-v4p1-flash[1m]",
-        "label": "DeepSeek V4.1 Flash (1M context)",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-deepseek-v4-pro-priority",
-        "label": "DeepSeek V4 Pro Priority",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-deepseek-v4-pro-priority[1m]",
-        "label": "DeepSeek V4 Pro Priority (1M context)",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.2-priority",
-        "label": "GLM 5.2 Priority",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-glm-5.2-priority[1m]",
-        "label": "GLM 5.2 Priority (1M context)",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-opus-4-8",
-        "label": "Claude Opus 4.8",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-opus-4-6",
-        "label": "Claude Opus 4.6",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-sonnet-5",
-        "label": "Claude Sonnet 5",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-haiku-4-5",
-        "label": "Claude Haiku 4.5",
-        "description": "Through Tally"
-      },
-      {
-        "model": "claude-tally-gpt-5.6-terra",
-        "label": "GPT-5.6 Terra",
-        "description": "Through Tally"
-      }
-    ]
-  }
+  "teammateMode": "tmux"
 }
