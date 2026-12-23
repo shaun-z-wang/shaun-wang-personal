@@ -1,0 +1,7 @@
+- [User role](user_role.md) — Shaun Wang, Relay team @ Instacart, weekly oncall
+- [Relay oncall references](reference_relay_oncall.md) — #bot-relay, handoff doc, alert tagging doc, Linear team
+- [GDocs markdown link color bleed](feedback_gdocs_markdown_links.md) — `replaceDocumentWithMarkdown` bleeds link styling into trailing cell text
+- [ERD writing style](reference_erd_writing_style.md) — Shaun's design-doc conventions (Decision/Pro/Con, code:line citations, existing-vs-new labels) to match when drafting his ERDs
+- [CODEOWNERS magic comment required](feedback_codeowners_magic_comment_required.md) — every Ruby file under shoppers needs `# owner X` or CI fails; replace, don't delete, when transferring ownership
+- [Model tiers](reference_model_tiers.md) — low/medium/high → actual model names (low=GPT 5.6 Luna xhigh, medium=GLM 5.2 priority, high=GPT 5.6 SOL) for subagent model param
+- [shaun-review gate + graft](feedback_shaun_review_gate_graft.md) — `gh pr create` gate reads HEAD from the session cwd's repo, so graft worktrees need EnterWorktree into the graft before PR creation
