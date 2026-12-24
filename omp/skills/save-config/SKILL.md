@@ -23,7 +23,6 @@ Detect changes in local config files and sync them to `~/shaun-wang-personal`, t
 | `~/.omp/agent/config.yml` | `~/shaun-wang-personal/omp/config.yml` | OMP user settings (modelRoles, plan mode, status line) |
 | `~/.omp/agent/PLANS.md` | `~/shaun-wang-personal/omp/PLANS.md` | OMP global context file: plan-format template |
 | `~/.omp/agent/keybindings.yml` | `~/shaun-wang-personal/omp/keybindings.yml` | OMP key remaps |
-| `~/.omp/agent/models.yml` | `~/shaun-wang-personal/omp/models.yml` | OMP model definitions — verify no real apiKey values (dummy-key placeholders are fine) |
 | `~/.omp/agent/AGENTS.md` | `~/shaun-wang-personal/omp/AGENTS.md` | OMP user context file, if it exists |
 | `~/.omp/agent/agents/*.md` | `~/shaun-wang-personal/omp/agents/<name>.md` | OMP custom agent definitions |
 | `~/.config/herdr/config.toml` | `~/shaun-wang-personal/setup/herdr-config.toml` | herdr workspace manager config |
@@ -39,6 +38,7 @@ Detect changes in local config files and sync them to `~/shaun-wang-personal`, t
 - `~/.omp/agent/*.db*` — data stores, not config
 - `~/.omp/agent/sessions/`, `terminal-sessions/`, `predict/` — session data
 - `~/.omp/agent/.instacart-managed-*.json` — machine-managed
+- `~/.omp/agent/models.yml` — Instacart-managed model catalog; auto-provisioned by bento remote create, backup could go stale
 
 ## Workflow
 
