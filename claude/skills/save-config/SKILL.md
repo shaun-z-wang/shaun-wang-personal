@@ -20,6 +20,13 @@ Detect changes in local config files and sync them to `~/shaun-wang-personal`, t
 | `~/.claude/hooks/tmux-status/` | `~/shaun-wang-personal/claude/hooks/tmux-status/` | tmux-status hook directory |
 | `~/.claude/skills/*/SKILL.md` | `~/shaun-wang-personal/claude/skills/<name>/SKILL.md` | All skill definitions |
 | `~/.claude/output-styles/*.md` | `~/shaun-wang-personal/claude/output-styles/<name>.md` | Custom output styles |
+| `~/.omp/agent/config.yml` | `~/shaun-wang-personal/omp/config.yml` | OMP user settings (modelRoles, plan mode, status line) |
+| `~/.omp/agent/PLANS.md` | `~/shaun-wang-personal/omp/PLANS.md` | OMP global context file: plan-format template |
+| `~/.omp/agent/keybindings.yml` | `~/shaun-wang-personal/omp/keybindings.yml` | OMP key remaps |
+| `~/.omp/agent/models.yml` | `~/shaun-wang-personal/omp/models.yml` | OMP model definitions — verify no real apiKey values (dummy-key placeholders are fine) |
+| `~/.omp/agent/AGENTS.md` | `~/shaun-wang-personal/omp/AGENTS.md` | OMP user context file, if it exists |
+| `~/.omp/agent/agents/*.md` | `~/shaun-wang-personal/omp/agents/<name>.md` | OMP custom agent definitions |
+| `~/.config/herdr/config.toml` | `~/shaun-wang-personal/setup/herdr-config.toml` | herdr workspace manager config |
 
 ## Excluded files (do NOT sync)
 
@@ -29,6 +36,9 @@ Detect changes in local config files and sync them to `~/shaun-wang-personal`, t
 - `~/.claude/settings.local.json` — machine-specific overrides
 - `~/.claude/projects/` — conversation data
 - `~/.claude/memory/` — memory data
+- `~/.omp/agent/*.db*` — data stores, not config
+- `~/.omp/agent/sessions/`, `terminal-sessions/`, `predict/` — session data
+- `~/.omp/agent/.instacart-managed-*.json` — machine-managed
 
 ## Workflow
 

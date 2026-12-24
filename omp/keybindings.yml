@@ -1,0 +1,4 @@
+# Instacart-managed OMP keybindings. User bindings are preserved.
+app.model.selectTemporary:
+  - Alt+P
+  - Alt+O

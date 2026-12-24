@@ -1,0 +1,78 @@
+# Instacart-managed OMP defaults. User settings outside these keys are preserved.
+symbolPreset: unicode
+theme:
+  dark: anthracite
+  light: light
+setupVersion: 3
+startup:
+  setupWizard: false
+  checkUpdate: false
+enabledModels:
+  - instacart-openai/gpt-6.1-sol
+  - instacart-openai/gpt-6-luna
+  - open-weights/glm-5.3-priority
+  - open-weights/glm-5.3-flash-priority
+  - open-weights/deepseek-v4p1-flash-priority
+  - open-weights/minimax-latest-priority
+  - open-weights/Griffin/Qwen3.8-27B-NVFP4
+  - open-weights/qwen-latest-priority
+  - vertex-proxy/gemini-3.7-flash
+  - vertex-proxy/gemini-3.8-flash
+  - instacart-anthropic/claude-opus-5-5@default
+  - instacart-anthropic/claude-sonnet-5-5@default
+  - instacart-anthropic/claude-haiku-4-5@20251001
+  - instacart-openai/gpt-6-astra
+  - open-weights/muse-spark-open
+  - open-weights/accounts/fireworks/models/deepseek-v4p1-flash-1017
+  - instacart-openai/gpt-6.2-sol
+  - instacart-openai/gpt-6.1-terra
+  - instacart-anthropic/claude-haiku-5-5@default
+  - open-weights/accounts/fireworks/models/kimi-k3p1-pro
+  - vertex-proxy/gemini-4-argon
+  - vertex-proxy/gemini-4-neon
+  - instacart-openai/gpt-6.2-astra
+  - vertex-proxy/gemini-4-carbon
+  - vertex-proxy/gemini-4-hydrogen
+  - open-weights/us.amazon.ergo-1.0
+modelRoles:
+  plan: open-weights/glm-5.3-priority:high
+  slow: instacart-openai/gpt-6.1-sol
+  smol: open-weights/glm-5.3-flash-priority
+  task: open-weights/deepseek-v4p1-flash-priority
+  tiny: open-weights/glm-5.3-flash-priority
+  commit: instacart-openai/gpt-6-luna
+  vision: instacart-openai/gpt-6-luna
+  advisor: instacart-openai/gpt-6.1-sol
+  default: open-weights/glm-5.3-priority:high
+  designer: instacart-openai/gpt-6.1-sol
+hideThinkingBlock: false
+colorBlindMode: false
+composer:
+  shape: box
+statusLine:
+  compactThinkingLevel: false
+  preset: custom
+  leftSegments:
+    - pi
+    - model
+    - mode
+    - collab
+    - path
+    - git
+    - pr
+    - context_pct
+  rightSegments:
+    - session_name
+compaction:
+  modelThresholds:
+    instacart-openai/gpt-6-luna: f829800
+    instacart-openai/gpt-6.1-sol: f829800
+    instacart-openai/gpt-6.1-terra: f829800
+  thresholdTokens: 200000
+contextFiles:
+  extra:
+    - PLANS.md
+plan:
+  autosave: true
+  autosaveDir: /home/bento/.omp/plans
+  defaultOnStartup: true
